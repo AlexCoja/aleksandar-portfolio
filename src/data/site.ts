@@ -4,10 +4,14 @@ import type { SiteContent } from '@/types/content';
 export const site: SiteContent = {
   name: { first: 'Aleksandar', last: 'Ličanin' },
   fullName: 'Aleksandar Ličanin',
+  plainName: 'Aleksandar Licanin',
   role: 'Full-stack engineer, frontend focus',
   description:
-    'I design, build and lead web products, from business requirements and UX/UI design to frontend, backend and release.',
+    'Full-stack engineer with a frontend focus. I design, build and lead web products in React, Next.js and TypeScript, from first requirements to release.',
   url: 'https://www.aleksandarlicanin.com',
+  photo: '/images/aleksandar-licanin.jpg',
+  location: { city: 'Banja Luka', country: 'BA' },
+  languages: ['English', 'German'],
   email: 'aleksandar.licanin@outlook.com',
   linkedin: 'https://www.linkedin.com/in/aleksandar-li%C4%8Danin-3aaa21164/',
   github: 'https://github.com/AlexCoja',

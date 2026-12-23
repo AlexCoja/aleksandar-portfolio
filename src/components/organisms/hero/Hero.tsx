@@ -8,7 +8,7 @@ import { useHeroMotion } from './hooks/useHeroMotion';
 import * as S from './styles';
 import type { HeroProps } from './types';
 
-export const Hero = ({ name, fullName, role, statement, facts }: HeroProps) => {
+export const Hero = ({ name, fullName, role, photo, statement, facts }: HeroProps) => {
   const root = useRef<HTMLElement>(null);
   useHeroMotion(root);
 
@@ -18,7 +18,7 @@ export const Hero = ({ name, fullName, role, statement, facts }: HeroProps) => {
         <S.Name id="hero-title" aria-label={fullName} data-hero-name>
           <S.NameLine aria-hidden="true" data-hero-line>
             {name.first}
-          </S.NameLine>
+          </S.NameLine>{' '}
           <S.NameLine aria-hidden="true" data-hero-line>
             {name.last}
           </S.NameLine>
@@ -49,7 +49,7 @@ export const Hero = ({ name, fullName, role, statement, facts }: HeroProps) => {
           ))}
           <S.Photo data-hero-tile>
             <Image
-              src="/images/aleksandar-licanin.jpg"
+              src={photo}
               alt={`Portrait of ${fullName}`}
               fill
               sizes="(min-width: 768px) 24vw, 60vw"

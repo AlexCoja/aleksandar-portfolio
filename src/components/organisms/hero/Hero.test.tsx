@@ -8,6 +8,7 @@ const props = {
   name: { first: 'Aleksandar', last: 'Ličanin' },
   fullName: 'Aleksandar Ličanin',
   role: 'Full-stack engineer',
+  photo: '/images/portrait.jpg',
   statement: 'I design, build and lead web products.',
   facts: [
     { label: 'EU citizen' },
@@ -20,6 +21,8 @@ test('introduces the person, with the full name as one heading', () => {
   setDevice({ reducedMotion: true });
   renderWithTheme(<Hero {...props} />);
   expect(screen.getByRole('heading', { level: 1, name: 'Aleksandar Ličanin' })).toBeVisible();
+  // Search engines read the text itself, so the two lines must not run together.
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aleksandar Ličanin');
   expect(screen.getByText(props.role)).toBeInTheDocument();
   expect(screen.getByText(props.statement)).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Portrait of Aleksandar Ličanin' })).toBeInTheDocument();

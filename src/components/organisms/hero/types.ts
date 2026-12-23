@@ -5,6 +5,7 @@ export type HeroProps = {
   name: { first: string; last: string };
   fullName: string;
   role: string;
+  photo: string;
   statement: string;
   facts: Fact[];
 };

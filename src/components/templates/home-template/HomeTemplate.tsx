@@ -23,7 +23,13 @@ export const HomeTemplate = ({ site }: HomeTemplateProps) => {
       <Header name={site.fullName} nav={site.nav} linkedin={site.linkedin} cv={site.cv} />
 
       <main>
-        <Hero name={site.name} fullName={site.fullName} role={site.role} {...site.hero} />
+        <Hero
+          name={site.name}
+          fullName={site.fullName}
+          role={site.role}
+          photo={site.photo}
+          {...site.hero}
+        />
         <Services {...site.services} />
         <ProjectTypes {...site.projectTypes} />
         <Technologies {...site.technologies} />

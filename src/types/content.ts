@@ -41,10 +41,17 @@ export type Fact = {
 export type SiteContent = {
   name: { first: string; last: string };
   fullName: string;
+  /** The name without special letters, the way many people type it into a search. */
+  plainName: string;
   role: string;
+  /** Shown in search results and shared links. Keep it under 160 characters. */
   description: string;
-  /** Public address of the site, used for shared links. */
+  /** Public address of the site, used for search engines and shared links. */
   url: string;
+  photo: string;
+  /** Country as a two-letter ISO code. */
+  location: { city: string; country: string };
+  languages: string[];
   email: string;
   linkedin: string;
   github?: string;
