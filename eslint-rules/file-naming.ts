@@ -1,25 +1,26 @@
 import path from 'node:path';
+import type { Rule } from 'eslint';
 
 const LOWERCASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const HOOK = /^use[A-Z][A-Za-z0-9]*$/;
 const COMPONENT_FILES = ['index', 'styles', 'types', 'constants', 'context'];
 
-const toPascalCase = (name) =>
+const toPascalCase = (name: string) =>
   name
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 
 /** Returns what is wrong with a path relative to `src`, or null. */
-export const check = (relativePath) => {
+export const check = (relativePath: string): string | null => {
   const folders = relativePath.split('/');
-  const fullName = folders.pop();
+  const fullName = folders.pop() ?? '';
   // A test is named after its component: Button.test.tsx.
   const file = fullName.replace('.test.', '.');
   const name = file.replace(/(\.d)?\.tsx?$/, '');
   const isTsx = file.endsWith('.tsx');
   const [area] = folders;
-  const parent = folders.at(-1);
+  const parent = folders.at(-1) ?? '';
 
   const badFolder = folders.find((folder) => !LOWERCASE.test(folder));
   if (badFolder) return `Folder "${badFolder}" must be lowercase (kebab-case).`;
@@ -43,7 +44,7 @@ export const check = (relativePath) => {
 };
 
 /** Enforces the naming convention described in README.md. */
-export const fileNaming = {
+export const fileNaming: Rule.RuleModule = {
   meta: { type: 'problem', schema: [] },
   create(context) {
     return {

@@ -36,7 +36,7 @@ providers, pages and scripts have none and do not count in the coverage.
   and lines). The limits are in `vitest.config.mts`; the full report opens from `coverage/index.html`.
 - Tests run on the real GSAP. `setDevice()` switches to mobile or reduced motion and
   `renderWithTheme()` adds the theme. Both are in `src/test/`.
-- The test tools need Node 22.22.2 or newer.
+- The test tools and the TypeScript scripts need Node 22.22.2 or newer.
 
 ## Commits and pushing
 
@@ -77,7 +77,7 @@ src/
 
 ### Naming convention
 
-Checked by `pnpm lint` (`eslint-rules/file-naming.mjs`).
+Checked by `pnpm lint` (`eslint-rules/file-naming.ts`).
 
 | what                      | name                        | example                     |
 | ------------------------- | --------------------------- | --------------------------- |
