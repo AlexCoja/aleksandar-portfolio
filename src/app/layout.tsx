@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -36,6 +38,9 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
     <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
       <body>
         <AppProviders>{children}</AppProviders>
+        {/* Visitor numbers and loading speed, shown in the Vercel dashboard. No cookies. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
