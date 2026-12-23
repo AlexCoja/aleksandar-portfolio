@@ -1,0 +1,5 @@
+# Runs before every `git push`. The first step that fails stops the push.
+node scripts/commit-names.mjs
+pnpm format:check
+pnpm lint
+pnpm test:coverage
