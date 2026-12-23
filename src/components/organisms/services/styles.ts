@@ -22,8 +22,35 @@ export const Content = styled.div`
   }
 `;
 
-/* md+: stays in view while the list scrolls past. */
+/* Stays in view while the list scrolls past: beside it from md up, under it on phones. */
 export const RingColumn = styled.div`
+  ${({ theme }) => theme.media.belowMd} {
+    --ring: min(100%, 18.75rem);
+
+    > * {
+      width: var(--ring);
+      margin-inline: auto;
+    }
+  }
+
+  ${({ theme }) => theme.media.pinnedRing} {
+    --ring: min(100%, 40svh, 18.75rem);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 1.25rem 0.75rem;
+    background: ${({ theme }) => theme.colors.white};
+
+    /* The list fades out before it goes under the ring. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 2rem;
+      background: linear-gradient(${({ theme }) => theme.colors.white}, transparent);
+    }
+  }
+
   ${({ theme }) => theme.media.md} {
     --ring: min(100%, 100svh - 6rem);
     position: sticky;

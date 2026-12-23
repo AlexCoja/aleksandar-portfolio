@@ -12,6 +12,23 @@ export const CycleRing = ({ value, label }: CycleRingProps) => {
   return (
     <S.Ring>
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+        <S.Track>
+          {OUTER_ARCS.map((arc) => (
+            <path
+              key={arc.stage}
+              d={arcPath(CENTER, OUTER.radius, arc.from + 1, arc.to - 1)}
+              strokeWidth={OUTER.width}
+            />
+          ))}
+          {INNER_ARCS.map((arc) => (
+            <path
+              key={arc.stage}
+              d={arcPath(CENTER, INNER.radius, arc.from + 1.5, arc.to - 1.5)}
+              strokeWidth={INNER.width}
+            />
+          ))}
+        </S.Track>
+
         {OUTER_ARCS.map((arc) => (
           <S.Arc
             key={arc.stage}

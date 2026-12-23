@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { RollLink, ShapeArt } from '@/components/atoms';
 import { ARROW_ART, ARROW_SIZE } from './constants';
-import { useMagneticCta } from './hooks/useMagneticCta';
+import { useContactMotion } from './hooks/useContactMotion';
 import * as S from './styles';
 import type { ContactProps } from './types';
 
@@ -11,7 +11,7 @@ export const Contact = ({ prompt, cta, email, linkedin, github, cv, name }: Cont
   const root = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const arrow = useRef<HTMLSpanElement>(null);
-  useMagneticCta({ root, cta: ctaRef, arrow });
+  useContactMotion({ root, cta: ctaRef, arrow });
 
   const mailto = `mailto:${email}`;
 
@@ -26,7 +26,7 @@ export const Contact = ({ prompt, cta, email, linkedin, github, cv, name }: Cont
         </S.Arrow>
       </S.Cta>
 
-      <S.Bottom>
+      <S.Bottom data-contact-bottom>
         <S.Links>
           <li>
             <RollLink href={mailto}>Email</RollLink>

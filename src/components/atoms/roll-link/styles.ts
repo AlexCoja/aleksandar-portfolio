@@ -19,6 +19,10 @@ export const Link = styled.a`
   height: 1.4em;
   overflow: hidden;
 
+  &:active ${Track} {
+    transform: translateY(-50%);
+  }
+
   ${({ theme }) => theme.media.hover} {
     &:hover ${Track} {
       transform: translateY(-50%);

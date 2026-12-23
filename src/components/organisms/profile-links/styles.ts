@@ -21,19 +21,23 @@ export const Card = styled.article<StyledCardProps>`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 17.5rem;
+  min-height: 31rem;
   padding: 1.875rem 1.75rem;
   overflow: hidden;
   background: ${({ theme, $color }) => theme.colors[$color]};
 
-  > a {
-    margin-top: auto;
-  }
-
   ${({ theme }) => theme.media.md} {
     ${leaf('7rem')}
-    min-height: 31.25rem;
+    min-height: 36rem;
     padding: 3.5rem;
+  }
+
+  ${({ theme }) => theme.media.lg} {
+    min-height: 31.25rem;
+
+    > a {
+      margin-top: auto;
+    }
   }
 `;
 
@@ -56,28 +60,30 @@ export const Text = styled.p`
   }
 `;
 
-/* The drawings only fit beside the text on wide screens. */
+/* The drawings sit under the text, and beside it on wide screens. */
 export const CvPage = styled.div`
   position: absolute;
-  right: 1.5rem;
-  bottom: -1.5rem;
-  display: none;
-  width: 16.25rem;
+  right: 2rem;
+  bottom: -6.5rem;
+  width: 13rem;
   transform: rotate(6deg);
 
   ${({ theme }) => theme.media.lg} {
-    display: block;
+    right: 1.5rem;
+    bottom: -1.5rem;
+    width: 16.25rem;
   }
 `;
 
 export const Tiles = styled.div`
   position: absolute;
-  right: 2.5rem;
-  bottom: 3rem;
-  display: none;
-  width: 15.5rem;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  width: 11rem;
 
   ${({ theme }) => theme.media.lg} {
-    display: block;
+    right: 2.5rem;
+    bottom: 3rem;
+    width: 15.5rem;
   }
 `;

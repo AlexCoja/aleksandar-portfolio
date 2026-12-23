@@ -142,6 +142,8 @@ const media = {
   lg: `@media (min-width: ${breakpoints.lg}px)`,
   xl: `@media (min-width: ${breakpoints.xl}px)`,
   reducedMotion: '@media (prefers-reduced-motion: reduce)',
+  /** Portrait phones with motion on, where the ring in Services stays pinned. */
+  pinnedRing: `@media (max-width: ${breakpoints.md - 1}px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)`,
   hover: '@media (hover: hover) and (pointer: fine)',
 } as const;
 

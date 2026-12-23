@@ -57,16 +57,27 @@ export const Arrow = styled.span`
 
 export const Bottom = styled.div`
   ${typography('label')}
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 2px solid ${({ theme }) => theme.colors.ink};
+  padding-top: calc(1.5rem + 2px);
+
+  /* The line above the links. Scroll draws it by changing --line from 0 to 1. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: ${({ theme }) => theme.colors.ink};
+    transform: scaleX(var(--line, 1));
+    transform-origin: left;
+  }
 
   ${({ theme }) => theme.media.md} {
     flex-direction: row;
     justify-content: space-between;
-    padding-top: 2.25rem;
+    padding-top: calc(2.25rem + 2px);
   }
 `;
 

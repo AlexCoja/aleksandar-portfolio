@@ -17,6 +17,8 @@ export const motionQueries = {
   belowMd: '(max-width: 767px)',
   md: '(min-width: 768px)',
   lg: '(min-width: 1200px)',
+  /** Enough height to pin the ring in Services. Same as `pinnedRing` in the theme. */
+  tall: '(min-height: 480px)',
   finePointer: '(hover: hover) and (pointer: fine)',
 } as const;
 

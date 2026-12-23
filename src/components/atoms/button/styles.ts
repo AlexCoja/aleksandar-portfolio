@@ -25,6 +25,10 @@ export const Button = styled.a<StyledButtonProps>`
         `}
 
   /* The leaf flips to its other two corners. */
+  &:active {
+    ${leaf('1.25rem', true)}
+  }
+
   ${({ theme }) => theme.media.hover} {
     &:hover {
       ${leaf('1.25rem', true)}

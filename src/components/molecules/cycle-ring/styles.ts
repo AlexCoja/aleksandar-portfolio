@@ -11,6 +11,22 @@ export const Ring = styled.div`
     width: 100%;
     height: 100%;
   }
+
+  /* The text in the middle scales with the ring. While it turns, its corners stay inside. */
+  ${({ theme }) => theme.media.belowMd} {
+    container-type: inline-size;
+    overflow: clip;
+  }
+`;
+
+/* Phones: the empty circle that scrolling fills in. */
+export const Track = styled.g`
+  fill: none;
+  stroke: ${({ theme }) => theme.colors.cream};
+
+  ${({ theme }) => theme.media.md} {
+    display: none;
+  }
 `;
 
 export const Arc = styled.path<StyledArcProps>`
@@ -50,9 +66,20 @@ export const Center = styled.p`
 
 export const Value = styled.span`
   ${typography('displayL')}
+
+  ${({ theme }) => theme.media.belowMd} {
+    font-size: 19cqi;
+  }
 `;
 
 export const Label = styled.span`
   ${typography('label')}
   color: ${({ theme }) => theme.colors.muted};
+
+  ${({ theme }) => theme.media.belowMd} {
+    max-width: 37cqi;
+    font-size: clamp(0.875rem, 4.5cqi, 1rem);
+    line-height: 1.2;
+    text-align: center;
+  }
 `;

@@ -3,13 +3,13 @@
 import { useRef } from 'react';
 import { Button, ShapeArt } from '@/components/atoms';
 import { CV_ART, CV_SIZE, TILES_ART, TILES_SIZE } from './constants';
-import { useProfileHover } from './hooks/useProfileHover';
+import { useProfileMotion } from './hooks/useProfileMotion';
 import * as S from './styles';
 import type { ProfileLinksProps } from './types';
 
 export const ProfileLinks = ({ cvText, cvHref, linkedinText, linkedinHref }: ProfileLinksProps) => {
   const root = useRef<HTMLElement>(null);
-  useProfileHover(root);
+  useProfileMotion(root);
 
   return (
     <S.Section forwardedAs="section" id="profile" ref={root} aria-label="CV and LinkedIn">
@@ -20,7 +20,9 @@ export const ProfileLinks = ({ cvText, cvHref, linkedinText, linkedinHref }: Pro
           Download CV
         </Button>
         <S.CvPage data-cv-page>
-          <ShapeArt {...CV_SIZE} shapes={CV_ART} />
+          <div data-cv-sheet>
+            <ShapeArt {...CV_SIZE} shapes={CV_ART} />
+          </div>
         </S.CvPage>
       </S.Card>
 
@@ -30,7 +32,7 @@ export const ProfileLinks = ({ cvText, cvHref, linkedinText, linkedinHref }: Pro
         <Button href={linkedinHref} external>
           Open LinkedIn
         </Button>
-        <S.Tiles>
+        <S.Tiles data-tiles>
           <ShapeArt {...TILES_SIZE} shapes={TILES_ART} />
         </S.Tiles>
       </S.Card>

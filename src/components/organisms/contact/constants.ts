@@ -10,5 +10,6 @@ export const ARROW_ART: Shape[] = [
     kind: 'path',
     d: 'M66 49 H119 V102 H105 V73 L61 117 L51 107 L95 63 H66 Z',
     fill: 'yellow',
+    motion: 'launch',
   },
 ];

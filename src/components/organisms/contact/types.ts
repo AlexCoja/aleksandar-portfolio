@@ -10,7 +10,7 @@ export type ContactProps = {
   name: string;
 };
 
-export type MagneticCtaRefs = {
+export type ContactMotionRefs = {
   root: RefObject<HTMLElement | null>;
   cta: RefObject<HTMLAnchorElement | null>;
   arrow: RefObject<HTMLElement | null>;

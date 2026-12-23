@@ -1,13 +1,14 @@
 type Device = {
   width: number;
+  height: number;
   reducedMotion: boolean;
   /** Mouse or trackpad, as opposed to touch. */
   finePointer: boolean;
 };
 
-const DESKTOP: Device = { width: 1440, reducedMotion: false, finePointer: true };
+const DESKTOP: Device = { width: 1440, height: 900, reducedMotion: false, finePointer: true };
 
-export const MOBILE: Partial<Device> = { width: 390, finePointer: false };
+export const MOBILE: Partial<Device> = { width: 390, height: 844, finePointer: false };
 
 let device = DESKTOP;
 
@@ -23,6 +24,8 @@ const matchesCondition = (condition: string) => {
       return device.width >= parseInt(value, 10);
     case 'max-width':
       return device.width <= parseInt(value, 10);
+    case 'min-height':
+      return device.height >= parseInt(value, 10);
     case 'prefers-reduced-motion':
       return device.reducedMotion === (value === 'reduce');
     case 'hover':

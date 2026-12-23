@@ -10,3 +10,6 @@ export const STAGE_COLORS: Record<CycleStage, ColorToken> = {
   management: 'ink',
   leadership: 'ink',
 };
+
+/** End of an arc's drawing. GSAP rounds to whole pixels by default, which makes arcs snap on. */
+export const DRAWN = { strokeDashoffset: 0, autoRound: false };
