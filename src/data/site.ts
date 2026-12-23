@@ -7,6 +7,7 @@ export const site: SiteContent = {
   role: 'Full-stack engineer, frontend focus',
   description:
     'I design, build and lead web products, from business requirements and UX/UI design to frontend, backend and release.',
+  url: 'https://www.aleksandarlicanin.com',
   email: 'aleksandar.licanin@outlook.com',
   linkedin: 'https://www.linkedin.com/in/aleksandar-li%C4%8Danin-3aaa21164/',
   github: 'https://github.com/AlexCoja',

@@ -43,6 +43,8 @@ export type SiteContent = {
   fullName: string;
   role: string;
   description: string;
+  /** Public address of the site, used for shared links. */
+  url: string;
   email: string;
   linkedin: string;
   github?: string;

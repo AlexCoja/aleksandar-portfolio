@@ -18,8 +18,13 @@ const instrument = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: `${site.fullName} — ${site.role}`,
   description: site.description,
+  alternates: { canonical: '/' },
+  // The picture comes from opengraph-image.png in this folder.
+  openGraph: { type: 'website', url: '/', siteName: site.fullName, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
