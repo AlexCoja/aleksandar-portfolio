@@ -41,7 +41,7 @@ const ROLES: { name: string; fill: ColorToken }[] = [
   { name: 'Sales', fill: 'cream' },
 ];
 
-/** Cards per stage of the CRM pipeline, from new lead to won. */
+/** Cards per stage of the workflow, from new to done. */
 const PIPELINE: { cards: number; fill: ColorToken }[] = [
   { cards: 3, fill: 'yellow100' },
   { cards: 2, fill: 'yellow300' },

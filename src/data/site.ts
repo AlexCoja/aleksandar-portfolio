@@ -86,7 +86,7 @@ export const site: SiteContent = {
         key: 'enterprise',
         title: 'Enterprise solutions',
         description:
-          'Complex platforms with multi-role access, and custom CRMs built around how your company works.',
+          'Complex platforms with multi-role access, and custom CMSs built around how your company works.',
         stack: ['Next.js', 'TypeScript', 'GraphQL', 'Node.js'],
       },
       {
