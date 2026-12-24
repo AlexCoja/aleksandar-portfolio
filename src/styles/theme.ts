@@ -1,8 +1,3 @@
-/**
- * Design tokens, mirrored from the Figma file "Aleksandar Licanin — Portfolio", page
- * "Home — v0.2" (variables collection "Color v0.2" and the "v0.2/*" text styles).
- */
-
 const colors = {
   white: '#FFFFFF',
   cream: '#FFF5DE',

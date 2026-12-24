@@ -1,6 +1,5 @@
 import type { SiteContent } from '@/types/content';
 
-/** All page copy lives here, so components stay presentational. */
 export const site: SiteContent = {
   name: { first: 'Aleksandar', last: 'Ličanin' },
   fullName: 'Aleksandar Ličanin',
